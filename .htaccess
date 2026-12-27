@@ -11,5 +11,6 @@ Options -Indexes
 # resume always goes through cv.php so views get counted
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^cv/Nihal-Frontend-Developer-CV\.pdf$ cv.php [L]
   RewriteRule ^cv/Nihal_Resume\.pdf$ cv.php [L]
 </IfModule>

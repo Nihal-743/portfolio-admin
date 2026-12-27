@@ -5,11 +5,11 @@
 function seed_content($pdo)
 {
     $settings = [
-        'meta_title'       => 'Nihal | Front-End Developer & Web Designer, New Delhi',
-        'meta_description' => 'Nihal - front-end developer and web designer in New Delhi. 1.5+ years of experience, 50+ live websites built with HTML, CSS, JavaScript, Tailwind CSS and Bootstrap.',
+        'meta_title'       => 'Nihal Singh | Front-End Developer & Web Designer, New Delhi',
+        'meta_description' => 'Nihal Singh - front-end developer and web designer in New Delhi. 1.5+ years of experience, 50+ live websites built with HTML, CSS, JavaScript, Tailwind CSS and Bootstrap.',
 
         'hero_badge'  => 'Open to full-time roles in Delhi NCR',
-        'hero_hello'  => "Hi, I'm Nihal.",
+        'hero_hello'  => "Hi, I'm Nihal Singh.",
         'hero_title'  => 'Front-end developer who builds',
         'typed_words' => "responsive sites.\npixel-perfect UIs.\nclean, fast pages.\nlanding pages.\nonline stores.",
         'hero_lead'   => "For the last 1.5 years I've been designing and coding websites at a web agency in Delhi. 50+ of them are live today. I write clean, mobile-first HTML, CSS and JavaScript, and use Tailwind or Bootstrap when the project needs it.",
@@ -26,13 +26,13 @@ function seed_content($pdo)
         'stat4_num'   => 'MCA',
         'stat4_text'  => 'Pursuing, IGNOU',
 
-        'fact_looking'  => 'Front-End Developer / Web Designer role',
+        'fact_looking'  => 'Front-End Developer / UI Developer role',
         'fact_type'     => 'Full-time',
         'fact_based'    => 'Najafgarh, New Delhi',
         'fact_location' => 'Delhi, Noida, Gurugram',
 
-        'work_sub'  => 'Real client projects, all live right now. Click any card to open the site.',
-        'work_more' => "That's 15 out of 50+. Happy to show you the rest on a call.",
+        'work_sub'  => 'Real client projects, all live right now. Cards marked "Built from scratch" I designed and coded myself, without a theme.',
+        'work_more' => "That's 21 out of 50+. Happy to show you the rest on a call.",
         'exp_sub'   => '1.5+ years building websites at an agency. Before that, two years in logistics with Blue Dart.',
         'skills_sub' => "Front-end is what I do every day. Things marked basic I can work with and fix, but I'm still learning them.",
 
@@ -67,8 +67,14 @@ function seed_content($pdo)
         ['Physio Devotion', 'https://physiodevotion.com', 'other', 'Healthcare', 0, 'img/work/physiodevotion.jpg'],
         ['AHK Tips', 'https://ahktips.com', 'other', 'Finance', 0, 'img/work/ahktips.jpg'],
         ['Madfrog', 'https://www.madfrog.in', 'shop', 'E-commerce', 0, 'img/work/madfrog.jpg'],
-        ['Bonjour India Travel', 'https://www.bonjourindiatravel.com', 'travel', 'Tour & travel', 0, 'img/work/bonjourindiatravel.jpg'],
+        ['Bonjour India Travel', 'https://www.bonjourindiatravel.com', 'travel', 'Tour & travel', 1, 'img/work/bonjourindiatravel.jpg'],
         ['Adwik Divinee', 'https://www.adwikdivinee.com', 'shop', 'E-commerce', 0, 'img/work/adwikdivinee.jpg'],
+        ['The Digital Dubai', 'https://www.thedigitaldubai.com', 'other', 'Digital marketing', 1, 'img/work/thedigitaldubai.jpg'],
+        ['Digital A2Z', 'https://www.digitala2z.com', 'other', 'Digital marketing', 1, 'img/work/digitala2z.jpg'],
+        ['Dial4CRM', 'https://dial4crm.com', 'other', 'CRM software', 1, 'img/work/dial4crm.jpg'],
+        ['True Travels Vacations', 'https://www.truetravelsvacation.com', 'travel', 'Tour & travel', 1, 'img/work/truetravelsvacation.jpg'],
+        ['Delhi Tour Bus', 'https://www.delhitourbus.com', 'travel', 'Tour & travel', 0, 'img/work/delhitourbus.jpg'],
+        ['Delhi Tour Package', 'https://www.delhitourpackage.com', 'travel', 'Tour & travel', 1, 'img/work/delhitourpackage.jpg'],
     ];
     $st = $pdo->prepare('INSERT INTO projects (title, url, category, tag, scratch, image, sort) VALUES (?, ?, ?, ?, ?, ?, ?)');
     foreach ($projects as $i => $p) {

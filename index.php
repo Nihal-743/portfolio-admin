@@ -216,6 +216,7 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
             </div>
             <div class="p-body">
               <span class="tag"><?= e($p['tag']) ?></span>
+              <?php if ($p['scratch']): ?><span class="tag tag-lime">Built from scratch</span><?php endif; ?>
               <h3><?= e($p['title']) ?></h3>
               <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
             </div>
