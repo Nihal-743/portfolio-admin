@@ -6,16 +6,16 @@ function seed_content($pdo)
 {
     $settings = [
         'meta_title'       => 'Nihal Singh | Front-End Developer & Web Designer, New Delhi',
-        'meta_description' => 'Nihal Singh - front-end developer and web designer in New Delhi. 1.5+ years of experience, 50+ live websites built with HTML, CSS, JavaScript, Tailwind CSS and Bootstrap.',
+        'meta_description' => 'Nihal Singh - front-end developer and web designer in New Delhi. 1.8+ years of experience, 50+ live websites built with HTML, CSS, JavaScript, Tailwind CSS and Bootstrap.',
 
         'hero_badge'  => 'Open to full-time roles in Delhi NCR',
         'hero_hello'  => "Hi, I'm Nihal Singh.",
         'hero_title'  => 'Front-end developer who builds',
         'typed_words' => "responsive sites.\nclean, fast pages.\nlanding pages.\nonline stores.",
-        'hero_lead'   => "For the last 1.5 years I've been designing and coding websites at a web agency in Delhi. 50+ of them are live today. I write clean, mobile-first HTML, CSS and JavaScript, and use Tailwind or Bootstrap when the project needs it.",
+        'hero_lead'   => "Since April 2025 I've been designing and coding websites at a web agency in Delhi. 50+ of them are live today. I write clean, mobile-first HTML, CSS and JavaScript, and use Tailwind or Bootstrap when the project needs it.",
         'photo'       => 'img/nihal.jpg',
         'stat_sites'  => '50',
-        'stat_years'  => '1.5',
+        'stat_years'  => '1.8',
         'float_stack' => '',
         'strip_items' => "HTML5\nCSS3\nJavaScript\nTailwind CSS\nBootstrap 5\nResponsive Design\nPage Speed\nOn-page SEO",
 
@@ -33,7 +33,7 @@ function seed_content($pdo)
 
         'work_sub'  => 'Real client projects, all live right now. Cards marked "Built from scratch" I designed and coded myself, without a theme.',
         'work_more' => "That's 21 out of 50+. Happy to show you the rest on a call.",
-        'exp_sub'   => '1.5+ years building websites at an agency. Before that, two years in logistics with Blue Dart.',
+        'exp_sub'   => '1.8+ years building websites at an agency (since April 2025). Before that, two years in logistics with Blue Dart.',
         'skills_sub' => "Front-end is what I do every day. Things marked basic I can work with and fix, but I'm still learning them.",
 
         'contact_title' => "Hiring a front-end developer? *Let's talk.*",
@@ -54,31 +54,30 @@ function seed_content($pdo)
     // no default login on purpose - the first visit to /admin asks you to create one
 
     $projects = [
-        ['2by2mart', 'https://2by2mart.com', 'shop', 'E-commerce', 1, 'img/work/2by2mart.jpg', 'Multi-vendor e-commerce marketplace. Front-end UI and responsive store pages.'],
-        ['Jupiter Travels', 'https://jupitertravels.co', 'travel', 'Tour & travel', 1, 'img/work/jupitertravels.jpg', 'Travel website with custom UI built from scratch.'],
-        ['SirBus', 'https://sirbus.com', 'travel', 'Tour & travel', 1, 'img/work/sirbus.jpg', 'Bus travel website with custom UI built from scratch.'],
-        ['Be The Police', 'https://bethepolice.in', 'other', 'Services', 1, 'img/work/bethepolice.jpg', 'Cyber-crime awareness website with custom UI built from scratch.'],
-        ['Agra Tour Bus', 'https://agratourbus.com', 'travel', 'Tour & travel', 0, 'img/work/agratourbus.jpg', 'Tour and bus booking website for Google Ads traffic, with enquiry forms.'],
-        ['Chiniya Badam', 'https://chiniyabadam.com', 'shop', 'E-commerce', 0, 'img/work/chiniyabadam.jpg', 'E-commerce website front-end with responsive product pages.'],
-        ['Classic Leathers India', 'https://classicleathersindia.com', 'shop', 'E-commerce', 0, 'img/work/classicleathersindia.jpg', 'E-commerce website front-end with responsive product pages.'],
-        ['IWI Tours & Travels', 'https://iwitoursandtravels.com', 'travel', 'Tour & travel', 0, 'img/work/iwitoursandtravels.jpg', 'Travel website front-end with tour listings and responsive layout.'],
-        ['Royal Rana Travels', 'https://royalranatravels.com', 'travel', 'Tour & travel', 0, 'img/work/royalranatravels.jpg', 'Travel website front-end with tour listings and responsive layout.'],
-        ['InstaSafar', 'https://instasafar.in', 'travel', 'Tour & travel', 0, 'img/work/instasafar.jpg', 'Travel website front-end with tour listings and responsive layout.'],
-        ['Physio Devotion', 'https://physiodevotion.com', 'other', 'Healthcare', 0, 'img/work/physiodevotion.jpg', 'Healthcare website front-end, responsive across devices.'],
-        ['AHK Tips', 'https://ahktips.com', 'other', 'Finance', 0, 'img/work/ahktips.jpg', 'Finance information website front-end, responsive across devices.'],
-        ['Madfrog', 'https://www.madfrog.in', 'shop', 'E-commerce', 0, 'img/work/madfrog.jpg', 'E-commerce website front-end, responsive across devices.'],
-        ['Bonjour India Travel', 'https://www.bonjourindiatravel.com', 'travel', 'Tour & travel', 1, 'img/work/bonjourindiatravel.jpg', 'Travel website with custom UI built from scratch.'],
-        ['Adwik Divinee', 'https://www.adwikdivinee.com', 'shop', 'E-commerce', 0, 'img/work/adwikdivinee.jpg', 'E-commerce website front-end, responsive across devices.'],
-        ['The Digital Dubai', 'https://www.thedigitaldubai.com', 'other', 'Digital marketing', 1, 'img/work/thedigitaldubai.jpg', 'Digital marketing agency website with custom UI built from scratch.'],
-        ['Digital A2Z', 'https://www.digitala2z.com', 'other', 'Digital marketing', 1, 'img/work/digitala2z.jpg', 'Digital marketing website with custom UI built from scratch.'],
-        ['Dial4CRM', 'https://dial4crm.com', 'other', 'CRM software', 1, 'img/work/dial4crm.jpg', 'CRM software website with custom UI built from scratch.'],
-        ['True Travels Vacations', 'https://www.truetravelsvacation.com', 'travel', 'Tour & travel', 1, 'img/work/truetravelsvacation.jpg', 'Delhi travel agency site with tour packages, rentals and a quote form.'],
-        ['Delhi Tour Bus', 'https://www.delhitourbus.com', 'travel', 'Tour & travel', 0, 'img/work/delhitourbus.jpg', 'Delhi tour bus website front-end, responsive across devices.'],
-        ['Delhi Tour Package', 'https://www.delhitourpackage.com', 'travel', 'Tour & travel', 1, 'img/work/delhitourpackage.jpg', 'Delhi tour packages website with custom UI built from scratch.'],
+        ['2by2mart', 'https://2by2mart.com', 'shop', 'E-commerce', 1, 'img/work/2by2mart.jpg', 'Multi-vendor e-commerce marketplace. Front-end UI and responsive store pages.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, WOW.js'],
+        ['Jupiter Travels', 'https://jupitertravels.co', 'travel', 'Tour & travel', 1, 'img/work/jupitertravels.jpg', 'Travel website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, WOW.js, Animate.css'],
+        ['SirBus', 'https://sirbus.com', 'travel', 'Tour & travel', 1, 'img/work/sirbus.jpg', 'Bus travel website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Custom CSS'],
+        ['Be The Police', 'https://bethepolice.in', 'other', 'Services', 1, 'img/work/bethepolice.jpg', 'Cyber-crime awareness website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Custom CSS'],
+        ['Agra Tour Bus', 'https://agratourbus.com', 'travel', 'Tour & travel', 0, 'img/work/agratourbus.jpg', 'Tour and bus booking website for Google Ads traffic, with enquiry forms.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Bootstrap Icons'],
+        ['Chiniya Badam', 'https://chiniyabadam.com', 'shop', 'E-commerce', 0, 'img/work/chiniyabadam.jpg', 'E-commerce website front-end with responsive product pages.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, Owl Carousel, Bootstrap Icons'],
+        ['Classic Leathers India', 'https://classicleathersindia.com', 'shop', 'E-commerce', 0, 'img/work/classicleathersindia.jpg', 'E-commerce website front-end with responsive product pages.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, WOW.js, Animate.css, PhotoSwipe'],
+        ['IWI Tours & Travels', 'https://iwitoursandtravels.com', 'travel', 'Tour & travel', 0, 'img/work/iwitoursandtravels.jpg', 'Travel website front-end with tour listings and responsive layout.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome'],
+        ['Royal Rana Travels', 'https://royalranatravels.com', 'travel', 'Tour & travel', 0, 'img/work/royalranatravels.jpg', 'Travel website front-end with tour listings and responsive layout.', 'HTML, CSS, JavaScript, Tailwind CSS, Font Awesome, Swiper'],
+        ['InstaSafar', 'https://instasafar.in', 'travel', 'Tour & travel', 0, 'img/work/instasafar.jpg', 'Travel website front-end with tour listings and responsive layout.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, Flatpickr, Select2, Bootstrap Icons'],
+        ['Physio Devotion', 'https://physiodevotion.com', 'other', 'Healthcare', 0, 'img/work/physiodevotion.jpg', 'Healthcare website front-end, responsive across devices.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, GSAP, Magnific Popup'],
+        ['AHK Tips', 'https://ahktips.com', 'other', 'Finance', 0, 'img/work/ahktips.jpg', 'Finance information website front-end, responsive across devices.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Swiper, AOS'],
+        ['Madfrog', 'https://www.madfrog.in', 'shop', 'E-commerce', 0, 'img/work/madfrog.jpg', 'E-commerce website front-end, responsive across devices.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, WOW.js, Animate.css'],
+        ['Bonjour India Travel', 'https://www.bonjourindiatravel.com', 'travel', 'Tour & travel', 1, 'img/work/bonjourindiatravel.jpg', 'Travel website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Swiper, Custom CSS'],
+        ['Adwik Divinee', 'https://www.adwikdivinee.com', 'shop', 'E-commerce', 0, 'img/work/adwikdivinee.jpg', 'E-commerce website front-end, responsive across devices.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Swiper, WOW.js, Animate.css, PhotoSwipe'],
+        ['The Digital Dubai', 'https://www.thedigitaldubai.com', 'other', 'Digital marketing', 1, 'img/work/thedigitaldubai.jpg', 'Digital marketing agency website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Custom CSS'],
+        ['Digital A2Z', 'https://www.digitala2z.com', 'other', 'Digital marketing', 1, 'img/work/digitala2z.jpg', 'Digital marketing website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Tailwind CSS, Font Awesome'],
+        ['Dial4CRM', 'https://dial4crm.com', 'other', 'CRM software', 1, 'img/work/dial4crm.jpg', 'CRM software website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Custom CSS'],
+        ['True Travels Vacations', 'https://www.truetravelsvacation.com', 'travel', 'Tour & travel', 1, 'img/work/truetravelsvacation.jpg', 'Delhi travel agency site with tour packages, rentals and a quote form.', 'HTML, CSS, JavaScript, Tailwind CSS, Font Awesome, Swiper'],
+        ['Delhi Tour Bus', 'https://www.delhitourbus.com', 'travel', 'Tour & travel', 0, 'img/work/delhitourbus.jpg', 'Delhi tour bus website front-end, responsive across devices.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, jQuery, Owl Carousel, Slick, Magnific Popup'],
+        ['Delhi Tour Package', 'https://www.delhitourpackage.com', 'travel', 'Tour & travel', 1, 'img/work/delhitourpackage.jpg', 'Delhi tour packages website with custom UI built from scratch.', 'HTML, CSS, JavaScript, Bootstrap, Font Awesome, Custom CSS'],
     ];
     $st = $pdo->prepare('INSERT INTO projects (title, url, category, tag, scratch, image, description, stack, sort) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($projects as $i => $p) {
-        $p[] = 'HTML, CSS, JavaScript, Bootstrap, Font Awesome';
         $p[] = ($i + 1) * 10;
         $st->execute($p);
     }
