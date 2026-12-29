@@ -11,13 +11,13 @@ function seed_content($pdo)
         'hero_badge'  => 'Open to full-time roles in Delhi NCR',
         'hero_hello'  => "Hi, I'm Nihal Singh.",
         'hero_title'  => 'Front-end developer who builds',
-        'typed_words' => "responsive sites.\npixel-perfect UIs.\nclean, fast pages.\nlanding pages.\nonline stores.",
+        'typed_words' => "responsive sites.\nclean, fast pages.\nlanding pages.\nonline stores.",
         'hero_lead'   => "For the last 1.5 years I've been designing and coding websites at a web agency in Delhi. 50+ of them are live today. I write clean, mobile-first HTML, CSS and JavaScript, and use Tailwind or Bootstrap when the project needs it.",
         'photo'       => 'img/nihal.jpg',
         'stat_sites'  => '50',
         'stat_years'  => '1.5',
-        'float_stack' => 'HTML · CSS · JavaScript',
-        'strip_items' => "HTML5\nCSS3\nJavaScript\nTailwind CSS\nBootstrap 5\nResponsive Design\nGit & GitHub\nPage Speed\nOn-page SEO",
+        'float_stack' => '',
+        'strip_items' => "HTML5\nCSS3\nJavaScript\nTailwind CSS\nBootstrap 5\nResponsive Design\nPage Speed\nOn-page SEO",
 
         'about_title' => 'I write the code that clients *actually* see.',
         'about_text'  => "I joined WebKey India as an intern in April 2025 and got a full-time front-end role six months later. Since then I've worked on online stores, travel booking sites, clinics, finance blogs and service businesses. Some I built from a blank file, others were WordPress themes I reshaped to fit the brand.\n\nI handle the whole front-end side: layouts, responsive behaviour, forms, cross-browser testing and finally putting the site live on cPanel or Hostinger. Alongside work I'm doing my MCA from IGNOU.",
@@ -54,40 +54,41 @@ function seed_content($pdo)
     // no default login on purpose - the first visit to /admin asks you to create one
 
     $projects = [
-        ['2by2mart', 'https://2by2mart.com', 'shop', 'E-commerce', 1, 'img/work/2by2mart.jpg'],
-        ['Jupiter Travels', 'https://jupitertravels.co', 'travel', 'Tour & travel', 1, 'img/work/jupitertravels.jpg'],
-        ['SirBus', 'https://sirbus.com', 'travel', 'Tour & travel', 1, 'img/work/sirbus.jpg'],
-        ['Be The Police', 'https://bethepolice.in', 'other', 'Services', 1, 'img/work/bethepolice.jpg'],
-        ['Agra Tour Bus', 'https://agratourbus.com', 'travel', 'Tour & travel', 0, 'img/work/agratourbus.jpg'],
-        ['Chiniya Badam', 'https://chiniyabadam.com', 'shop', 'E-commerce', 0, 'img/work/chiniyabadam.jpg'],
-        ['Classic Leathers India', 'https://classicleathersindia.com', 'shop', 'E-commerce', 0, 'img/work/classicleathersindia.jpg'],
-        ['IWI Tours & Travels', 'https://iwitoursandtravels.com', 'travel', 'Tour & travel', 0, 'img/work/iwitoursandtravels.jpg'],
-        ['Royal Rana Travels', 'https://royalranatravels.com', 'travel', 'Tour & travel', 0, 'img/work/royalranatravels.jpg'],
-        ['InstaSafar', 'https://instasafar.in', 'travel', 'Tour & travel', 0, 'img/work/instasafar.jpg'],
-        ['Physio Devotion', 'https://physiodevotion.com', 'other', 'Healthcare', 0, 'img/work/physiodevotion.jpg'],
-        ['AHK Tips', 'https://ahktips.com', 'other', 'Finance', 0, 'img/work/ahktips.jpg'],
-        ['Madfrog', 'https://www.madfrog.in', 'shop', 'E-commerce', 0, 'img/work/madfrog.jpg'],
-        ['Bonjour India Travel', 'https://www.bonjourindiatravel.com', 'travel', 'Tour & travel', 1, 'img/work/bonjourindiatravel.jpg'],
-        ['Adwik Divinee', 'https://www.adwikdivinee.com', 'shop', 'E-commerce', 0, 'img/work/adwikdivinee.jpg'],
-        ['The Digital Dubai', 'https://www.thedigitaldubai.com', 'other', 'Digital marketing', 1, 'img/work/thedigitaldubai.jpg'],
-        ['Digital A2Z', 'https://www.digitala2z.com', 'other', 'Digital marketing', 1, 'img/work/digitala2z.jpg'],
-        ['Dial4CRM', 'https://dial4crm.com', 'other', 'CRM software', 1, 'img/work/dial4crm.jpg'],
-        ['True Travels Vacations', 'https://www.truetravelsvacation.com', 'travel', 'Tour & travel', 1, 'img/work/truetravelsvacation.jpg'],
-        ['Delhi Tour Bus', 'https://www.delhitourbus.com', 'travel', 'Tour & travel', 0, 'img/work/delhitourbus.jpg'],
-        ['Delhi Tour Package', 'https://www.delhitourpackage.com', 'travel', 'Tour & travel', 1, 'img/work/delhitourpackage.jpg'],
+        ['2by2mart', 'https://2by2mart.com', 'shop', 'E-commerce', 1, 'img/work/2by2mart.jpg', 'Multi-vendor e-commerce marketplace. Front-end UI and responsive store pages.'],
+        ['Jupiter Travels', 'https://jupitertravels.co', 'travel', 'Tour & travel', 1, 'img/work/jupitertravels.jpg', 'Travel website with custom UI built from scratch.'],
+        ['SirBus', 'https://sirbus.com', 'travel', 'Tour & travel', 1, 'img/work/sirbus.jpg', 'Bus travel website with custom UI built from scratch.'],
+        ['Be The Police', 'https://bethepolice.in', 'other', 'Services', 1, 'img/work/bethepolice.jpg', 'Cyber-crime awareness website with custom UI built from scratch.'],
+        ['Agra Tour Bus', 'https://agratourbus.com', 'travel', 'Tour & travel', 0, 'img/work/agratourbus.jpg', 'Tour and bus booking website for Google Ads traffic, with enquiry forms.'],
+        ['Chiniya Badam', 'https://chiniyabadam.com', 'shop', 'E-commerce', 0, 'img/work/chiniyabadam.jpg', 'E-commerce website front-end with responsive product pages.'],
+        ['Classic Leathers India', 'https://classicleathersindia.com', 'shop', 'E-commerce', 0, 'img/work/classicleathersindia.jpg', 'E-commerce website front-end with responsive product pages.'],
+        ['IWI Tours & Travels', 'https://iwitoursandtravels.com', 'travel', 'Tour & travel', 0, 'img/work/iwitoursandtravels.jpg', 'Travel website front-end with tour listings and responsive layout.'],
+        ['Royal Rana Travels', 'https://royalranatravels.com', 'travel', 'Tour & travel', 0, 'img/work/royalranatravels.jpg', 'Travel website front-end with tour listings and responsive layout.'],
+        ['InstaSafar', 'https://instasafar.in', 'travel', 'Tour & travel', 0, 'img/work/instasafar.jpg', 'Travel website front-end with tour listings and responsive layout.'],
+        ['Physio Devotion', 'https://physiodevotion.com', 'other', 'Healthcare', 0, 'img/work/physiodevotion.jpg', 'Healthcare website front-end, responsive across devices.'],
+        ['AHK Tips', 'https://ahktips.com', 'other', 'Finance', 0, 'img/work/ahktips.jpg', 'Finance information website front-end, responsive across devices.'],
+        ['Madfrog', 'https://www.madfrog.in', 'shop', 'E-commerce', 0, 'img/work/madfrog.jpg', 'E-commerce website front-end, responsive across devices.'],
+        ['Bonjour India Travel', 'https://www.bonjourindiatravel.com', 'travel', 'Tour & travel', 1, 'img/work/bonjourindiatravel.jpg', 'Travel website with custom UI built from scratch.'],
+        ['Adwik Divinee', 'https://www.adwikdivinee.com', 'shop', 'E-commerce', 0, 'img/work/adwikdivinee.jpg', 'E-commerce website front-end, responsive across devices.'],
+        ['The Digital Dubai', 'https://www.thedigitaldubai.com', 'other', 'Digital marketing', 1, 'img/work/thedigitaldubai.jpg', 'Digital marketing agency website with custom UI built from scratch.'],
+        ['Digital A2Z', 'https://www.digitala2z.com', 'other', 'Digital marketing', 1, 'img/work/digitala2z.jpg', 'Digital marketing website with custom UI built from scratch.'],
+        ['Dial4CRM', 'https://dial4crm.com', 'other', 'CRM software', 1, 'img/work/dial4crm.jpg', 'CRM software website with custom UI built from scratch.'],
+        ['True Travels Vacations', 'https://www.truetravelsvacation.com', 'travel', 'Tour & travel', 1, 'img/work/truetravelsvacation.jpg', 'Delhi travel agency site with tour packages, rentals and a quote form.'],
+        ['Delhi Tour Bus', 'https://www.delhitourbus.com', 'travel', 'Tour & travel', 0, 'img/work/delhitourbus.jpg', 'Delhi tour bus website front-end, responsive across devices.'],
+        ['Delhi Tour Package', 'https://www.delhitourpackage.com', 'travel', 'Tour & travel', 1, 'img/work/delhitourpackage.jpg', 'Delhi tour packages website with custom UI built from scratch.'],
     ];
-    $st = $pdo->prepare('INSERT INTO projects (title, url, category, tag, scratch, image, sort) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $st = $pdo->prepare('INSERT INTO projects (title, url, category, tag, scratch, image, description, stack, sort) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($projects as $i => $p) {
+        $p[] = 'HTML, CSS, JavaScript, Bootstrap, Font Awesome';
         $p[] = ($i + 1) * 10;
         $st->execute($p);
     }
 
     $jobs = [
-        ['Oct 2025 - Present', 'Web Designer / Front-end Developer', 'WebKey India, New Delhi',
+        ['Oct 2025 – Present', 'Web Designer / Front-end Developer', 'WebKey India, New Delhi',
          "Designed, built and deployed 50+ responsive client websites using HTML, CSS, JavaScript, Bootstrap, Tailwind, React and WordPress.\nBuilt custom UIs from scratch for 2by2mart, Jupiter Travels, SirBus and Be The Police.\nTake care of deployment end to end: domains, hosting, cPanel and Hostinger hPanel, plus maintenance after launch.\nTest on different browsers and phones, and keep the page structure clean for SEO.\nWork with the SEO, ads and content teams so projects go out on the client's deadline.", 1],
-        ['Apr 2025 - Sep 2025', 'Web Designer Intern', 'WebKey India, New Delhi',
+        ['Apr 2025 – Sep 2025', 'Web Designer (Intern)', 'WebKey India, New Delhi',
          "Worked on real client projects under a senior developer.\nCustomised WordPress and HTML themes (layouts, colours, typography, new pages) to match each brand.\nBuilt contact and enquiry forms with JavaScript validation.", 0],
-        ['Oct 2022 - Nov 2024', 'Delivery Associate', 'Blue Dart Express Ltd., New Delhi',
+        ['Oct 2022 – Nov 2024', 'Delivery Associate', 'Blue Dart Express Ltd., New Delhi',
          'Managed daily delivery schedules and high-value shipments. This job taught me to be on time, every time.', 0],
     ];
     $st = $pdo->prepare('INSERT INTO jobs (period, title, company, points, is_current, sort) VALUES (?, ?, ?, ?, ?, ?)');
@@ -96,12 +97,12 @@ function seed_content($pdo)
         $st->execute($j);
     }
 
-    // skill line format:  "Name *" = highlighted,  "Name (basic)" = basic tag
+    // skill line format:  "Name *" = highlighted,  "Name (basic)" / "Name (intermediate)" = level tag
     $skills = [
-        ['Front-end', 'Main stack', "HTML5 *\nCSS3 *\nJavaScript ES6+ *\nTailwind CSS *\nBootstrap 5 *\nResponsive design\nReact.js (basic)\njQuery (basic)"],
+        ['Front-end', 'Main stack', "HTML5 *\nCSS3 *\nJavaScript ES6+ (intermediate) *\nTailwind CSS *\nBootstrap 5 *\nFont Awesome\nResponsive design\nReact.js (basic)\njQuery (basic)"],
         ['CMS & back-end', '', "WordPress (basic)\nWooCommerce (basic)\nPHP (basic)\nMySQL (basic)"],
-        ['Strengths', '', "Mobile-first layouts\nPixel-perfect UI\nLanding pages\nE-commerce sites\nCross-browser fixes\nPage speed\nOn-page SEO"],
-        ['Tools', '', "VS Code\nChrome DevTools\nGit & GitHub\nGitHub Pages\ncPanel\nHostinger hPanel"],
+        ['Strengths', '', "Mobile-first layouts\nLanding pages\nE-commerce sites\nCross-browser fixes\nPage speed\nOn-page SEO"],
+        ['Tools', '', "VS Code\nChrome DevTools\nGitHub Pages\ncPanel\nHostinger hPanel"],
         ['Soft skills', '', "Team collaboration\nClient communication\nTime management\nProblem solving\nEnglish & Hindi"],
     ];
     $st = $pdo->prepare('INSERT INTO skill_groups (name, label, items, sort) VALUES (?, ?, ?, ?)');

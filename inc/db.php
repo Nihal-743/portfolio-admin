@@ -26,6 +26,11 @@ function db()
         seed_content($pdo);
     }
 
+    // columns added later, for databases created before them
+    $cols = array_column($pdo->query('PRAGMA table_info(projects)')->fetchAll(), 'name');
+    if (!in_array('description', $cols)) $pdo->exec('ALTER TABLE projects ADD COLUMN description TEXT');
+    if (!in_array('stack', $cols))       $pdo->exec('ALTER TABLE projects ADD COLUMN stack TEXT');
+
     return $pdo;
 }
 
@@ -49,6 +54,8 @@ function create_tables($pdo)
             url TEXT,
             category TEXT,
             tag TEXT,
+            description TEXT,
+            stack TEXT,
             scratch INTEGER DEFAULT 0,
             image TEXT,
             sort INTEGER DEFAULT 0,

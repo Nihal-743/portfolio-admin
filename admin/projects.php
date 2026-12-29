@@ -43,13 +43,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $url,
         $category,
         trim($_POST['tag'] ?? ''),
+        trim($_POST['description'] ?? ''),
+        trim($_POST['stack'] ?? ''),
         isset($_POST['scratch']) ? 1 : 0,
         (int) ($_POST['sort'] ?? 0),
         isset($_POST['visible']) ? 1 : 0,
     ];
 
     if ($id) {
-        $sql = 'UPDATE projects SET title = ?, url = ?, category = ?, tag = ?, scratch = ?, sort = ?, visible = ?';
+        $sql = 'UPDATE projects SET title = ?, url = ?, category = ?, tag = ?, description = ?, stack = ?, scratch = ?, sort = ?, visible = ?';
         if ($image) {
             $sql .= ', image = ?';
             $data[] = $image;
@@ -59,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash('Project saved.');
     } else {
         $data[] = $image;
-        db()->prepare('INSERT INTO projects (title, url, category, tag, scratch, sort, visible, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute($data);
+        db()->prepare('INSERT INTO projects (title, url, category, tag, description, stack, scratch, sort, visible, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute($data);
         flash('Project added.');
     }
     go('projects.php');
@@ -67,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // add / edit form
 if (isset($_GET['edit']) || isset($_GET['new'])) {
-    $p = ['title' => '', 'url' => '', 'category' => 'other', 'tag' => '', 'scratch' => 0, 'image' => '', 'visible' => 1];
+    $p = ['title' => '', 'url' => '', 'category' => 'other', 'tag' => '', 'description' => '', 'stack' => 'HTML, CSS, JavaScript, Bootstrap, Font Awesome', 'scratch' => 0, 'image' => '', 'visible' => 1];
     $p['sort'] = (int) db()->query('SELECT COALESCE(MAX(sort), 0) + 10 FROM projects')->fetchColumn();
 
     if (!empty($_GET['edit'])) {
@@ -105,6 +107,15 @@ if (isset($_GET['edit']) || isset($_GET['new'])) {
           <div class="field half">
             <label for="tag">Tag on card</label>
             <input id="tag" name="tag" value="<?= e($p['tag']) ?>" placeholder="e.g. Tour & travel">
+          </div>
+          <div class="field">
+            <label for="description">One-line description</label>
+            <input id="description" name="description" value="<?= e($p['description'] ?? '') ?>" placeholder="e.g. Travel website with custom UI built from scratch." maxlength="160">
+          </div>
+          <div class="field">
+            <label for="stack">Stack tags</label>
+            <input id="stack" name="stack" value="<?= e($p['stack'] ?? '') ?>" placeholder="HTML, CSS, JavaScript, Bootstrap, Font Awesome">
+            <small class="hint">Comma separated. Shown as small tags under the description.</small>
           </div>
           <div class="field half">
             <label for="sort">Order</label>

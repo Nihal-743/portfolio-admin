@@ -28,10 +28,12 @@ $cvLink = 'cv.php';
 // "React.js (basic)" -> name + basic flag, "HTML5 *" -> highlighted
 function skill_parts($line)
 {
-    $basic = (bool) preg_match('/\(basic\)\s*$/i', $line);
+    // "Name *" = highlighted,  "Name (basic)" / "Name (intermediate)" = level tag
     $hot   = substr($line, -1) === '*';
-    $name  = trim(preg_replace(['/\(basic\)\s*$/i', '/\*$/'], '', $line));
-    return [$name, $basic, $hot];
+    $line  = trim(rtrim($line, '*'));
+    $level = preg_match('/\(([a-z]+)\)$/i', $line, $m) ? strtolower($m[1]) : '';
+    $name  = trim(preg_replace('/\([a-z]+\)$/i', '', $line));
+    return [$name, $level, $hot];
 }
 
 $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services & more'];
@@ -141,7 +143,7 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
         </div>
         <div class="float f1"><strong><?= e(setting('stat_sites')) ?>+</strong> live websites</div>
         <div class="float f2"><strong><?= e(setting('stat_years')) ?>+</strong> years experience</div>
-        <div class="float f3"><code>&lt;/&gt;</code> <?= e(setting('float_stack')) ?></div>
+        <?php if (setting('float_stack')): ?><div class="float f3"><code>&lt;/&gt;</code> <?= e(setting('float_stack')) ?></div><?php endif; ?>
       </div>
     </div>
   </section>
@@ -168,7 +170,7 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
         </div>
 
         <div class="stats">
-          <div class="stat reveal"><span class="num" data-count="<?= (int) setting('stat_sites') ?>">0</span><span class="plus">+</span><p>Websites live</p></div>
+          <div class="stat reveal"><span class="num"><?= e(setting('stat_sites')) ?></span><span class="plus">+</span><p>Websites live</p></div>
           <div class="stat reveal"><span class="num"><?= e(setting('stat_years')) ?></span><span class="plus">+</span><p>Years of experience</p></div>
           <div class="stat reveal"><span class="num"><?= e(setting('stat3_num')) ?></span><p><?= e(setting('stat3_text')) ?></p></div>
           <div class="stat reveal"><span class="num"><?= e(setting('stat4_num')) ?></span><p><?= e(setting('stat4_text')) ?></p></div>
@@ -219,6 +221,10 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
               <?php if ($p['scratch']): ?><span class="tag tag-lime">Built from scratch</span><?php endif; ?>
               <h3><?= e($p['title']) ?></h3>
               <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+              <?php if (!empty($p['description'])): ?><p class="p-desc"><?= e($p['description']) ?></p><?php endif; ?>
+              <?php if (!empty($p['stack'])): ?>
+              <ul class="stack" aria-label="Stack"><?php foreach (array_filter(array_map('trim', explode(',', $p['stack']))) as $s): ?><li><?= e($s) ?></li><?php endforeach; ?></ul>
+              <?php endif; ?>
             </div>
           </a>
         </article>
@@ -272,8 +278,8 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
           <h3><?= e($group['name']) ?><?php if ($group['label']): ?> <span class="main-tag"><?= e($group['label']) ?></span><?php endif; ?></h3>
           <ul class="chips">
             <?php foreach (lines($group['items']) as $line):
-              list($name, $basic, $hot) = skill_parts($line); ?>
-              <li<?= $hot ? ' class="hot"' : '' ?>><?= e($name) ?><?php if ($basic): ?> <em class="lvl">basic</em><?php endif; ?></li>
+              list($name, $level, $hot) = skill_parts($line); ?>
+              <li<?= $hot ? ' class="hot"' : '' ?>><?= e($name) ?><?php if ($level): ?> <em class="lvl"><?= e($level) ?></em><?php endif; ?></li>
             <?php endforeach; ?>
           </ul>
         </div>
