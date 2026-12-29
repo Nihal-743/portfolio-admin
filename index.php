@@ -269,7 +269,7 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
       <div class="split-head reveal">
         <p class="eyebrow">Skills</p>
         <h2>My toolkit</h2>
-        <p class="sec-sub"><?= str_replace(e('basic'), '<em class="lvl">basic</em>', e(setting('skills_sub'))) ?></p>
+        <p class="sec-sub"><?= str_replace('(Basic)', '<em class="lvl">(Basic)</em>', e(setting('skills_sub'))) ?></p>
       </div>
 
       <div class="skill-rows">
@@ -279,7 +279,7 @@ $catNames = ['shop' => 'E-commerce', 'travel' => 'Travel', 'other' => 'Services 
           <ul class="chips">
             <?php foreach (lines($group['items']) as $line):
               list($name, $level, $hot) = skill_parts($line); ?>
-              <li<?= $hot ? ' class="hot"' : '' ?>><?= e($name) ?><?php if ($level): ?> <em class="lvl"><?= e($level) ?></em><?php endif; ?></li>
+              <li<?= $hot ? ' class="hot"' : '' ?>><?= e($name) ?><?php if ($level): ?> <em class="lvl">(<?= e(ucfirst($level)) ?>)</em><?php endif; ?></li>
             <?php endforeach; ?>
           </ul>
         </div>

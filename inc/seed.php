@@ -34,7 +34,7 @@ function seed_content($pdo)
         'work_sub'  => 'Real client projects, all live right now. Cards marked "Built from scratch" I designed and coded myself, without a theme.',
         'work_more' => "That's 21 out of 50+. Happy to show you the rest on a call.",
         'exp_sub'   => '1.8+ years building websites at an agency (since April 2025). Before that, two years in logistics with Blue Dart.',
-        'skills_sub' => "Front-end is what I do every day. Things marked basic I can work with and fix, but I'm still learning them.",
+        'skills_sub' => "Front-end is what I do every day. Things marked (Basic) I can work with and fix, but I'm still learning them.",
 
         'contact_title' => "Hiring a front-end developer? *Let's talk.*",
         'contact_lead'  => "I'm looking for a full-time front-end developer or web designer role in Delhi, Noida or Gurugram. I usually reply the same day, by call, WhatsApp or email.",
