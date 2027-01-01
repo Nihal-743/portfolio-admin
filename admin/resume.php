@@ -1,7 +1,7 @@
 <?php
 require 'inc/boot.php';
 
-$cvFile = ROOT . '/cv/Nihal-Frontend-Developer-CV.pdf';
+$cvFile = ROOT . '/cv/Nihal-Singh-Resume.pdf';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
@@ -38,10 +38,10 @@ admin_header('Resume & views', 'resume');
       <div class="file-box">
         <span class="file-ic">PDF</span>
         <div>
-          <strong>Nihal-Frontend-Developer-CV.pdf</strong>
+          <strong>Nihal-Singh-Resume.pdf</strong>
           <span class="muted"><?= round(filesize($cvFile) / 1024) ?> KB · updated <?= date('d M Y', filemtime($cvFile)) ?></span>
         </div>
-        <a href="../cv/Nihal-Frontend-Developer-CV.pdf?preview=<?= filemtime($cvFile) ?>" target="_blank" class="btn btn-ghost btn-sm">Open</a>
+        <a href="../cv/Nihal-Singh-Resume.pdf?preview=<?= filemtime($cvFile) ?>" target="_blank" class="btn btn-ghost btn-sm">Open</a>
       </div>
     <?php else: ?>
       <p class="empty">No resume uploaded yet. The resume buttons on the site won't work until you add one.</p>
